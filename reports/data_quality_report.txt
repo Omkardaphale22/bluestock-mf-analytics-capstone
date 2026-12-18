@@ -1,0 +1,284 @@
+================================================================================
+fund_master  ->  shape = (40, 15)
+--------------------------------------------------------------------------------
+dtypes:
+amfi_code              string
+fund_house                str
+scheme_name               str
+category                  str
+sub_category              str
+plan                      str
+launch_date               str
+benchmark                 str
+expense_ratio_pct     float64
+exit_load_pct         float64
+min_sip_amount          int64
+min_lumpsum_amount      int64
+fund_manager              str
+risk_category             str
+sebi_category_code        str
+
+head():
+  amfi_code       fund_house                                   scheme_name category sub_category     plan launch_date                  benchmark  expense_ratio_pct  exit_load_pct  min_sip_amount  min_lumpsum_amount   fund_manager risk_category sebi_category_code
+0    119551  SBI Mutual Fund     SBI Bluechip Fund - Regular Plan - Growth   Equity    Large Cap  Regular  2006-02-14              NIFTY 100 TRI               1.54            1.0             500                1000  Sohini Andani      Moderate               EC01
+1    119552  SBI Mutual Fund      SBI Bluechip Fund - Direct Plan - Growth   Equity    Large Cap   Direct  2013-01-01              NIFTY 100 TRI               0.66            1.0             500                1000  Sohini Andani      Moderate               EC01
+2    119598  SBI Mutual Fund    SBI Small Cap Fund - Regular Plan - Growth   Equity    Small Cap  Regular  2009-09-09       BSE 250 SmallCap TRI               1.43            1.0             500                1000  R. Srinivasan     Very High               EC03
+3    119599  SBI Mutual Fund     SBI Small Cap Fund - Direct Plan - Growth   Equity    Small Cap   Direct  2013-01-01       BSE 250 SmallCap TRI               0.72            1.0             500                1000  R. Srinivasan     Very High               EC03
+4    119120  SBI Mutual Fund  SBI Magnum Gilt Fund - Regular Plan - Growth     Debt         Gilt  Regular  2000-12-30  CRISIL Dynamic Gilt Index               0.77            0.0             500                1000   Dinesh Ahuja           Low               DC02
+
+================================================================================
+nav_history  ->  shape = (46000, 3)
+--------------------------------------------------------------------------------
+dtypes:
+amfi_code     string
+date             str
+nav          float64
+
+head():
+  amfi_code        date      nav
+0    119551  2022-01-03  54.3856
+1    119551  2022-01-04  54.3474
+2    119551  2022-01-05  54.6869
+3    119551  2022-01-06  55.4550
+4    119551  2022-01-07  55.3692
+
+================================================================================
+aum_by_fund_house  ->  shape = (90, 5)
+--------------------------------------------------------------------------------
+dtypes:
+date                  str
+fund_house            str
+aum_lakh_crore    float64
+aum_crore           int64
+num_schemes         int64
+
+head():
+         date           fund_house  aum_lakh_crore  aum_crore  num_schemes
+0  2022-03-31      SBI Mutual Fund            6.05     605000          186
+1  2022-03-31  ICICI Prudential MF            4.65     465000          216
+2  2022-03-31     HDFC Mutual Fund            4.35     435000          195
+3  2022-03-31      Nippon India MF            2.70     270000          177
+4  2022-03-31    Kotak Mahindra MF            2.70     270000          168
+
+================================================================================
+monthly_sip_inflows  ->  shape = (48, 6)
+--------------------------------------------------------------------------------
+dtypes:
+month                            str
+sip_inflow_crore               int64
+active_sip_accounts_crore    float64
+new_sip_accounts_lakh        float64
+sip_aum_lakh_crore           float64
+yoy_growth_pct               float64
+
+head():
+     month  sip_inflow_crore  active_sip_accounts_crore  new_sip_accounts_lakh  sip_aum_lakh_crore  yoy_growth_pct
+0  2022-01             11517                       4.91                   9.10                4.80             NaN
+1  2022-02             11438                       4.93                   8.20                4.85             NaN
+2  2022-03             12328                       5.09                  10.50                5.01             NaN
+3  2022-04             11863                       5.48                   9.52                5.12             NaN
+4  2022-05             12286                       5.55                   8.10                5.15             NaN
+
+================================================================================
+category_inflows  ->  shape = (144, 3)
+--------------------------------------------------------------------------------
+dtypes:
+month                   str
+category                str
+net_inflow_crore    float64
+
+head():
+     month         category  net_inflow_crore
+0  2024-04        Large Cap            2413.0
+1  2024-04          Mid Cap            3897.0
+2  2024-04        Small Cap            3533.0
+3  2024-04        Flexi Cap            4947.0
+4  2024-04  Large & Mid Cap            4214.0
+
+================================================================================
+industry_folio_count  ->  shape = (21, 6)
+--------------------------------------------------------------------------------
+dtypes:
+month                      str
+total_folios_crore     float64
+equity_folios_crore    float64
+debt_folios_crore      float64
+hybrid_folios_crore    float64
+others_folios_crore    float64
+
+head():
+     month  total_folios_crore  equity_folios_crore  debt_folios_crore  hybrid_folios_crore  others_folios_crore
+0  2022-01               13.26                 9.28               1.86                 0.80                 1.33
+1  2022-04               13.91                 9.74               1.95                 0.83                 1.39
+2  2022-07               13.85                 9.69               1.94                 0.83                 1.38
+3  2022-10               14.12                 9.88               1.98                 0.85                 1.41
+4  2023-01               14.81                10.37               2.07                 0.89                 1.48
+
+================================================================================
+scheme_performance  ->  shape = (40, 19)
+--------------------------------------------------------------------------------
+dtypes:
+amfi_code              string
+scheme_name               str
+fund_house                str
+category                  str
+plan                      str
+return_1yr_pct        float64
+return_3yr_pct        float64
+return_5yr_pct        float64
+benchmark_3yr_pct     float64
+alpha                 float64
+beta                  float64
+sharpe_ratio          float64
+sortino_ratio         float64
+std_dev_ann_pct       float64
+max_drawdown_pct      float64
+aum_crore               int64
+expense_ratio_pct     float64
+morningstar_rating      int64
+risk_grade                str
+
+head():
+  amfi_code                                   scheme_name       fund_house   category     plan  return_1yr_pct  return_3yr_pct  return_5yr_pct  benchmark_3yr_pct  alpha  beta  sharpe_ratio  sortino_ratio  std_dev_ann_pct  max_drawdown_pct  aum_crore  expense_ratio_pct  morningstar_rating risk_grade
+0    119551     SBI Bluechip Fund - Regular Plan - Growth  SBI Mutual Fund  Large Cap  Regular           12.42           12.36           14.45              11.49   0.87  0.89          0.88           1.29             14.0            -21.70      14288               1.54                   4   Moderate
+1    119552      SBI Bluechip Fund - Direct Plan - Growth  SBI Mutual Fund  Large Cap   Direct           15.25           11.30           14.23               9.52   1.78  0.87          0.81           1.29             14.0            -24.43       1231               0.66                   3   Moderate
+2    119598    SBI Small Cap Fund - Regular Plan - Growth  SBI Mutual Fund  Small Cap  Regular           24.56           23.39           20.67              22.16   1.23  0.89          0.94           1.35             25.0            -13.35      19259               1.43                   5  Very High
+3    119599     SBI Small Cap Fund - Direct Plan - Growth  SBI Mutual Fund  Small Cap   Direct           20.59           23.14           21.82              22.01   1.13  1.04          0.93           1.67             25.0            -24.78      36061               0.72                   4  Very High
+4    119120  SBI Magnum Gilt Fund - Regular Plan - Growth  SBI Mutual Fund       Gilt  Regular            5.34            6.07            5.43               4.47   1.60  0.22          1.52           2.11              4.0             -2.30      24101               0.77                   5        Low
+
+================================================================================
+investor_transactions  ->  shape = (32778, 13)
+--------------------------------------------------------------------------------
+dtypes:
+investor_id               str
+transaction_date          str
+amfi_code              string
+transaction_type          str
+amount_inr              int64
+state                     str
+city                      str
+city_tier                 str
+age_group                 str
+gender                    str
+annual_income_lakh    float64
+payment_mode              str
+kyc_status                str
+
+head():
+  investor_id transaction_date amfi_code transaction_type  amount_inr        state       city city_tier age_group  gender  annual_income_lakh payment_mode kyc_status
+0   INV003054       2024-01-01    119092              SIP        1834    Telangana  Hyderabad       T30       56+  Female                77.1          UPI   Verified
+1   INV002952       2024-01-01    148567       Redemption      392882       Punjab   Amritsar       B30     18-25    Male                 7.1       Cheque   Verified
+2   INV003420       2024-01-01    118636              SIP         912      Haryana  Faridabad       B30     36-45    Male                47.2      Mandate   Verified
+3   INV003436       2024-01-01    118634              SIP        1102  Maharashtra     Mumbai       T30     36-45  Female                54.4       Cheque    Pending
+4   INV004691       2024-01-01    119094          Lumpsum        8682        Delhi      Noida       T30     26-35    Male                14.5  Net Banking    Pending
+
+================================================================================
+portfolio_holdings  ->  shape = (322, 8)
+--------------------------------------------------------------------------------
+dtypes:
+amfi_code             string
+stock_symbol             str
+stock_name               str
+sector                   str
+weight_pct           float64
+market_value_cr      float64
+current_price_inr    float64
+portfolio_date           str
+
+head():
+  amfi_code stock_symbol                stock_name       sector  weight_pct  market_value_cr  current_price_inr portfolio_date
+0    119551    POWERGRID    Power Grid Corporation    Utilities       13.85           737.09            6011.08     2025-12-31
+1    119551     HDFCBANK             HDFC Bank Ltd      Banking       11.19            88.97            1074.65     2025-12-31
+2    119551       GRASIM     Grasim Industries Ltd  Diversified        9.90           208.45            5964.59     2025-12-31
+3    119551      DRREDDY  Dr. Reddy's Laboratories       Pharma        4.76           161.32            3748.82     2025-12-31
+4    119551   ASIANPAINT          Asian Paints Ltd       Paints       10.25           725.90            1321.45     2025-12-31
+
+================================================================================
+benchmark_indices  ->  shape = (8050, 3)
+--------------------------------------------------------------------------------
+dtypes:
+date               str
+index_name         str
+close_value    float64
+
+head():
+         date index_name  close_value
+0  2022-01-03    NIFTY50     17492.79
+1  2022-01-04    NIFTY50     17689.64
+2  2022-01-05    NIFTY50     17835.05
+3  2022-01-06    NIFTY50     17878.51
+4  2022-01-07    NIFTY50     17759.15
+
+================================================================================
+FUND MASTER EXPLORATION
+--------------------------------------------------------------------------------
+
+fund_house (10): ['Aditya Birla Sun Life MF', 'Axis Mutual Fund', 'DSP Mutual Fund', 'HDFC Mutual Fund', 'ICICI Prudential MF', 'Kotak Mahindra MF', 'Mirae Asset MF', 'Nippon India MF', 'SBI Mutual Fund', 'UTI Mutual Fund']
+
+category (2): ['Debt', 'Equity']
+
+sub_category (12): ['ELSS', 'Flexi Cap', 'Gilt', 'Index', 'Index/ETF', 'Large & Mid Cap', 'Large Cap', 'Liquid', 'Mid Cap', 'Short Duration', 'Small Cap', 'Value']
+
+plan (2): ['Direct', 'Regular']
+
+risk_category (5): ['High', 'Low', 'Moderate', 'Moderately High', 'Very High']
+
+sebi_category_code (9): ['DC01', 'DC02', 'EC01', 'EC02', 'EC03', 'EC04', 'EC05', 'EC06', 'EI01']
+
+benchmark (10): ['BSE 250 SmallCap TRI', 'CRISIL Dynamic Gilt Index', 'CRISIL Liquid Fund AI Index', 'CRISIL Short Term Bond Index', 'NIFTY 100 TRI', 'NIFTY 50 TRI', 'NIFTY 500 TRI', 'NIFTY Large Midcap 250 TRI', 'NIFTY Midcap 150 TRI', 'NIFTY Midcap 50 TRI']
+
+Schemes per fund house:
+fund_house
+SBI Mutual Fund             5
+HDFC Mutual Fund            5
+ICICI Prudential MF         5
+Nippon India MF             5
+Kotak Mahindra MF           4
+Axis Mutual Fund            4
+Aditya Birla Sun Life MF    3
+UTI Mutual Fund             3
+Mirae Asset MF              3
+DSP Mutual Fund             3
+
+Sub-category x risk grade:
+risk_category    High  Low  Moderate  Moderately High  Very High
+sub_category                                                    
+ELSS                1    0         0                0          0
+Flexi Cap           0    0         0                2          0
+Gilt                0    2         0                0          0
+Index               0    0         1                0          0
+Index/ETF           0    0         1                0          0
+Large & Mid Cap     0    0         0                1          0
+Large Cap           0    0        14                0          0
+Liquid              0    3         0                0          0
+Mid Cap             7    0         0                0          0
+Short Duration      0    1         0                0          0
+Small Cap           0    0         0                0          6
+Value               0    0         0                1          0
+
+AMFI code structure: 6-digit numeric IDs; consecutive codes (e.g. 119551 Regular / 119552 Direct) usually denote plan variants of the same scheme.
+Code length distribution: {6: 40}
+================================================================================
+DATASET-SPECIFIC CHECKS
+--------------------------------------------------------------------------------
+nav_history date range: 2022-01-03 -> 2026-05-29
+transaction_type values: ['Lumpsum', 'Redemption', 'SIP']
+kyc_status values: {'Verified': 30146, 'Pending': 2632}
+city_tier values: ['B30', 'T30']
+unique investors: 5000 | unique states: 12
+benchmark indices: ['BSE_SMALLCAP', 'CRISIL_GILT', 'CRISIL_LIQUID', 'NIFTY100', 'NIFTY50', 'NIFTY500', 'NIFTY_MIDCAP150']
+================================================================================
+AMFI CODE VALIDATION
+--------------------------------------------------------------------------------
+fund_master: 40 unique codes (40 rows)
+nav_history              codes=40  master-not-in-dataset=0   dataset-not-in-master=0   [OK]
+scheme_performance       codes=40  master-not-in-dataset=0   dataset-not-in-master=0   [OK]
+investor_transactions    codes=40  master-not-in-dataset=0   dataset-not-in-master=0   [OK]
+  (portfolio_holdings checked against 34 equity schemes; 6 debt schemes have no equity holdings by design)
+portfolio_holdings       codes=34  master-not-in-dataset=0   dataset-not-in-master=0   [OK]
+================================================================================
+DATA QUALITY SUMMARY
+--------------------------------------------------------------------------------
+Datasets loaded: 10 | total rows: 87,533
+1 issue(s)/anomalie(s) found:
+  - monthly_sip_inflows.yoy_growth_pct: 12 null values (25.0%)
